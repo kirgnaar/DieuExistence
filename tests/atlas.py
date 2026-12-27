@@ -11,6 +11,9 @@ with sync_playwright() as p:
         shot=lambda n:(g.wait_for_timeout(300),g.screenshot(path=tempfile.gettempdir()+f'/{n}{w}.png'))
         shot('p');c('Grèce');c('Zeus');c('Héra');print(g.locator('#panel h3').inner_text());c('Retour')
         c('Égypte');c('Osiris');shot('f');c('Retour');c('Comparer');c('Abraham');c('Retour')
+        for lieu,fig,v in (('Japon','Amaterasu','Izanagi'),('Inde védique','Shiva','Ganesh'),('Mésopotamie','Marduk','Tiamat'),('Mexique central','Huitzilopochtli','Coatlicue'),('Aotearoa (Māori)','Tāne','Ranginui')):
+            c('Lieux');c(lieu);c(fig);c(v);c('Retour')
+        print('nouveaux ok')
         g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
         print(w,'errors',err)
     b.close()
