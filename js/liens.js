@@ -19,3 +19,12 @@ if(k>=4)c.push(btn('Tester au laboratoire',false,'go(6,null)'));
 add(`<h3>Chemins</h3><div class="row">${c.join('')}</div><textarea aria-label="Annotation" placeholder="Votre annotation sur ce saut" oninput="D.m[${k}]=this.value;save()">${esc(D.m[k])}</textarea>`)}
 if(at==1&&item!=null)add('<h3>Remonter à ses sauts</h3><div class="row">'+S.map((s,k)=>{const a=H[item][1][k];return a=='-'?'':btn((a=='1'?'Affirme : ':'Nie : ')+s[1],false,`go(0,${k})`)}).join('')+'</div>');
 if(at==5)add(Object.entries(D.m).filter(e=>e[1]).map(([k,t])=>`<p><b>${S[k][1]}</b> : ${esc(t)}</p>`).join(''))}
+// Récit à embranchements : chaque choix ouvre une autre question
+const VIDE={a:['Une intelligence existe sans corps, sans matière, sans espace.',[['C’est concevable','b'],['Ce ne l’est pas','c']]],
+b:['Pense-t-elle une chose après l’autre ?',[['Oui, elle change','d'],['Non, tout lui est présent','e']]],
+c:['Qu’est-ce qui l’interdit ?',[['La logique','f'],['L’expérience','g']]],
+d:['Elle vit alors dans une sorte de temps, sans espace. Ce temps a-t-il commencé ? Si oui, la question de l’origine revient pour elle.',4],
+e:['Elle ne délibère pas, n’apprend rien, n’attend rien. Que reste-t-il alors de « penser » et de « vouloir » ?',4],
+f:['Il faut montrer la contradiction. « Pensée sans support » n’en contient pas à première vue, contrairement à « cercle carré ». Mais ne pas en voir n’est pas prouver qu’il n’y en a pas.',2],
+g:['Tous les esprits connus ont un support : cela rend la chose douteuse sans l’exclure, car vous raisonnez de l’intérieur de l’univers vers ce qui le fonderait.',2]};
+V['Récit']=()=>{const n=VIDE[D.p]?D.p:'a',[t,s]=VIDE[n];return story()+`<h2>La conscience dans le vide</h2><article><p>${t}</p><div class="row">${Array.isArray(s)?s.map(c=>btn(c[0],false,`D.p='${c[1]}';save();draw()`)).join(''):btn('Voir le saut : '+S[s][1],false,`go(0,${s})`)}${n!='a'?btn('Recommencer',false,"D.p='a';save();draw()"):''}</div></article>`};

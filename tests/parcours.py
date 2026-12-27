@@ -22,7 +22,7 @@ with sync_playwright() as p:
         c('Hypothèses');c('Fondement');print('art',g.locator('#v article:visible').count());c('Retour');c('Retour')
         c('Le test');c('être reconnu');c('Retour')
         c('Faits');c('Le réglage fin');g.locator('#v button:visible').click();print('saut',g.evaluate('[at,item]'));c('Retour');c('Retour')
-        c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('Retour')
+        c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('C’est concevable');c('Oui, elle change');print('vide',g.evaluate('D.p'));c('Retour')
         c('Carnet');g.fill('#n','essai');g.reload();print('saved',g.evaluate('D.n'))
         print(w,'errors',err)
     b.close()
