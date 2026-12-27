@@ -20,7 +20,7 @@ with sync_playwright() as p:
         c('Retour');print('bilan',g.locator('#v h3:visible').inner_text(),'| etapes',g.locator('#v p:visible').count());c('1. Une explication');print('lien ok',g.evaluate('item'));c('Retour');c('Chaîne') if False else None;c('La personne')
         print('reach',g.evaluate('reach()'))
         c('Retour');c('Retour')
-        c('Hypothèses');c('Fondement');print('art',g.locator('#v article:visible').count());g.locator('#v').get_by_role('button',name='Dieu personnel',exact=True).click();print('duel',g.locator('#duel p').count());c('Retour');c('Retour')
+        c('Hypothèses');c('Fondement');print('art',g.locator('#v article:visible').count());t=lambda n:g.locator('#v').get_by_role('button',name=n,exact=True).click();t('L’argument');print('premisses',g.locator('#v li').count());t('Objections');t('Comparer');t('Dieu personnel');print('duel',g.locator('#duel p').count());t('Comprendre');c('Retour');c('Retour')
         c('Le test');c('être reconnu');c('Retour')
         c('Faits');print('faits',g.locator('#labels button:visible').count());c('Lisbonne, 1755 : la Providence en procès');c('Retour');c('Retour');c('Faits');c('Le réglage fin');g.locator('#v button:visible').click();print('saut',g.evaluate('[at,item]'));c('Retour');c('Retour')
         c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('C’est concevable');c('Oui, elle change');print('vide',g.evaluate('D.p'));g.locator('#v summary',has_text='Avicenne').click();print('orig',g.locator('#v details[open] a').count());c('Retour')

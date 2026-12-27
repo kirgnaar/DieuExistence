@@ -10,3 +10,4 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}:focus-visible{o
 h2{font-size:1.3rem}blockquote{margin:10px 0;border-left:3px solid var(--ok);padding-left:12px;font-style:italic}.m{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}summary{cursor:pointer;color:var(--dt)}a{color:var(--dt)}
 textarea{width:100%;font:inherit;background:#151c42;color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:8px}.box{border-left:3px solid var(--ok);padding-left:12px;margin:14px 0}
 #v svg{display:none}
+#panel.lecture{max-height:68vh}@media(min-width:900px){#panel.lecture{max-height:none}}
