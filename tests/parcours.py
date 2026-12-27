@@ -9,7 +9,7 @@ with sync_playwright() as p:
         g.goto((Path(__file__).resolve().parent.parent/'index.html').as_uri())
         c=lambda n:g.get_by_role('button',name=n,exact=True).click()
         g.wait_for_timeout(500);g.screenshot(path=tempfile.gettempdir()+f'/u{w}.png')
-        c('Chaîne');c('Une explication');g.locator('#v summary',has_text='Textes').click();print('cit',g.locator('#v blockquote').count());c('L’objection')
+        c('Chaîne');c('Une explication');g.locator('#v summary',has_text='Approfondir').click();g.locator('#v summary',has_text='Textes').click();print('cit',g.locator('#v blockquote').count());c('L’objection')
         for i in range(7):
             c('J’accorde' if i<3 else 'Je doute')
             if i<6:c('Galaxie suivante')
@@ -17,6 +17,7 @@ with sync_playwright() as p:
         g.fill('textarea','note');c('Tester au laboratoire')
         for n in ('Parfaitement bon','Tout-puissant','Le monde contient de grandes souffrances'):c(n)
         print('tension',g.locator('#v .box:visible').count(),g.evaluate('D.m[6]'));c('Retour');c('Chaîne');c('La personne')
+        c('Retour');print('bilan',g.locator('#v h3:visible').inner_text(),'| etapes',g.locator('#v p:visible').count());c('1. Une explication');print('lien ok',g.evaluate('item'));c('Retour');c('Chaîne') if False else None;c('La personne')
         print('reach',g.evaluate('reach()'))
         c('Retour');c('Retour')
         c('Hypothèses');c('Fondement');print('art',g.locator('#v article:visible').count());c('Retour');c('Retour')
