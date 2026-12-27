@@ -22,7 +22,7 @@ with sync_playwright() as p:
         c('Hypothèses');c('Fondement');print('art',g.locator('#v article:visible').count());c('Retour');c('Retour')
         c('Le test');c('être reconnu');c('Retour')
         c('Faits');print('faits',g.locator('#labels button:visible').count());c('Lisbonne, 1755 : la Providence en procès');c('Retour');c('Retour');c('Faits');c('Le réglage fin');g.locator('#v button:visible').click();print('saut',g.evaluate('[at,item]'));c('Retour');c('Retour')
-        c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('C’est concevable');c('Oui, elle change');print('vide',g.evaluate('D.p'));c('Retour')
+        c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('C’est concevable');c('Oui, elle change');print('vide',g.evaluate('D.p'));g.locator('#v summary',has_text='Avicenne').click();print('orig',g.locator('#v details[open] a').count());c('Retour')
         c('Arguments');c('Le mal');g.locator('#v article:visible summary',has_text='Textes').click();print('cit',g.locator('#v article:visible blockquote').count());print('arg',g.locator('#v article:visible h3').inner_text());c('Retour');c('Retour')
         c('Carnet');g.fill('#n','essai');g.reload();print('saved',g.evaluate('D.n'))
         print(w,'errors',err)
