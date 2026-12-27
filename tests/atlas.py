@@ -1,12 +1,16 @@
+import tempfile
+from pathlib import Path
 from playwright.sync_api import sync_playwright
+u=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
 with sync_playwright() as p:
     b=p.chromium.launch()
-    for w in (360,1280):
-        g=b.new_page(viewport={'width':w,'height':800});g.set_default_timeout(5000);err=[];g.on('pageerror',lambda e:err.append(str(e)))
-        g.goto(__import__('pathlib').Path(__file__).resolve().parent.parent.joinpath('index.html').as_uri());g.get_by_role('link',name='Atlas').click()
-        g.get_by_role('button',name='Grèce',exact=True).click();g.get_by_role('button',name='Ouvrir le réseau de Zeus').click()
-        g.locator('#reseau button',has_text='Héra').click();h=g.locator('#reseau h2').inner_text()
-        g.locator('#frise').fill('-2000');n=g.locator('#lieux button').count()
-        pass
-        print(w,h,n,'errors',err,g.evaluate('document.documentElement.scrollWidth>innerWidth'))
+    for w,h in ((360,740),(1280,800)):
+        g=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce');g.set_default_timeout(5000);err=[];g.on('pageerror',lambda e:err.append(str(e)));g.route('http*://**',lambda r:r.abort())
+        g.goto(u);g.get_by_role('link',name='Atlas').click()
+        c=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        shot=lambda n:(g.wait_for_timeout(300),g.screenshot(path=tempfile.gettempdir()+f'/{n}{w}.png'))
+        shot('p');c('Grèce');c('Zeus');c('Héra');print(g.locator('#panel h3').inner_text());c('Retour')
+        c('Égypte');c('Osiris');shot('f');c('Retour');c('Comparer');c('Abraham');c('Retour')
+        g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
+        print(w,'errors',err)
     b.close()
