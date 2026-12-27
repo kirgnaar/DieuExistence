@@ -25,11 +25,11 @@ function frame(t){const k=calm?1:.07;for(const i in view)view[i]+=(goal[i]-view[
 const top=$('hud').offsetHeight,p=$('panel'),wide=W>=900,aw=wide&&!p.hidden?W-400:W,ah=(!wide&&!p.hidden?H-p.offsetHeight:H)-top,cx=aw/2,cy=top+ah/2,R=Math.min(aw,ah)*.43*view.z;
 const proj=(a,o,up=1)=>{const f=a*rad,d=(o-view.lon)*rad,q=view.lat*rad;let x=Math.cos(f)*Math.sin(d),y=Math.cos(q)*Math.sin(f)-Math.sin(q)*Math.cos(f)*Math.cos(d);const v=Math.sin(q)*Math.sin(f)+Math.cos(q)*Math.cos(f)*Math.cos(d)>0;if(!v){const n=Math.hypot(x,y)||1;x/=n;y/=n}return[cx+x*R*up,cy-y*R*up,v]};
 const disc=(r,c)=>{g.fillStyle=c;g.beginPath();g.arc(cx,cy,r,0,7);g.fill()};
-g.fillStyle='#050819';g.fillRect(0,0,W,H);for(const s of stars){g.fillStyle=`rgba(225,228,255,${.2+s[2]*.6})`;g.fillRect((s[0]*W-view.lon*s[2]*2+W*9)%W,s[1]*H,s[2]*1.8,s[2]*1.8)}
+if(window.terre3d&&terre3d(view,cx,cy,R,calm?0:t))g.clearRect(0,0,W,H);else{g.fillStyle='#050819';g.fillRect(0,0,W,H);for(const s of stars){g.fillStyle=`rgba(225,228,255,${.2+s[2]*.6})`;g.fillRect((s[0]*W-view.lon*s[2]*2+W*9)%W,s[1]*H,s[2]*1.8,s[2]*1.8)}
 let q=g.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.25);q.addColorStop(0,'#5aa8ff66');q.addColorStop(1,'#5aa8ff00');disc(R*1.25,q);
 q=g.createRadialGradient(cx-R*.4,cy-R*.4,R*.05,cx,cy,R);q.addColorStop(0,'#3577c2');q.addColorStop(1,'#08152f');disc(R,q);
 g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();g.fillStyle='#4c8f6c';for(const a of TERRE){const s=a.map(([o,f])=>proj(f,o));if(!s.some(v=>v[2]))continue;g.beginPath();s.forEach(v=>g.lineTo(v[0],v[1]));g.fill()}
-q=g.createRadialGradient(cx-R*.4,cy-R*.4,R*.3,cx,cy,R*1.1);q.addColorStop(0,'#0000');q.addColorStop(1,'#000a');disc(R,q);g.restore();
+q=g.createRadialGradient(cx-R*.4,cy-R*.4,R*.3,cx,cy,R*1.1);q.addColorStop(0,'#0000');q.addColorStop(1,'#000a');disc(R,q);g.restore();}
 const trace=(pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();let on=false;for(const v of pts){if(v[2])on?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]);on=v[2]}g.stroke()};
 for(let a=-60;a<=60;a+=30)trace(Array.from({length:73},(_,i)=>proj(a,i*5-180)),'#ffffff18',1);
 for(let o=-180;o<180;o+=30)trace(Array.from({length:37},(_,i)=>proj(i*5-90,o)),'#ffffff18',1);
