@@ -15,6 +15,11 @@ with sync_playwright() as p:
             c('Lieux');c(lieu);c(fig);c(v);c('Retour')
         print('nouveaux ok, sans fiche:',g.evaluate('[...new Set(LIENS.flatMap(e=>[e[0],e[2]]))].filter(n=>!FICHES[n])'))
         c('Lieux');c('Grèce');c('Zeus');print(g.locator('#panel b').first.inner_text());c('Retour')
+        n=lambda t:g.locator('#labels').get_by_role('button',name=t,exact=True).click()
+        for chemin in (('Christianisme','Protestantisme','Luthéranisme'),('Islam','Chiisme','Ismaéliens','Druzes')):
+            c('Branches')
+            for t in chemin:n(t)
+            print('branche',g.locator('#panel h3').inner_text());c('Retour')
         g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
         print(w,'errors',err)
     b.close()
