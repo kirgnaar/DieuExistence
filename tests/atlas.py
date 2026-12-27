@@ -22,6 +22,7 @@ with sync_playwright() as p:
             c('Branches')
             for t in chemin:n(t)
             print('branche',g.locator('#panel h3').inner_text());home()
+        c('Sanctuaires');g.locator('#labels').get_by_role('button',name='Delphes',exact=True).click();print('site',g.locator('#panel h3').inner_text());home()
         g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
         print(w,'errors',err)
     b.close()
