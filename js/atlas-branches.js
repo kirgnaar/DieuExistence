@@ -83,3 +83,7 @@ $('labels').innerHTML='';items.forEach(o=>{o.el=document.createElement('button')
 p.innerHTML=`<h3>${x.n}</h3><p class="m">${x.date||''}</p><p>${x.txt}</p>`+(s.br?`<button id="haut">Remonter : ${x.par?x.par.n:'Religions'}</button>`:'');p.hidden=false;p.scrollTop=0;$('retour').hidden=false;
 if(s.br)$('haut').onclick=()=>show({br:x.par?x.par.n:''})};
 $('branches').onclick=()=>show({br:''});show({});
+// « Retour » revient à l’étape précédente
+const hist=[];let cur={};const nav=show;
+show=s=>{if(JSON.stringify(s)!=JSON.stringify(cur))hist.push(cur);cur=s;nav(s)};
+$('retour').onclick=()=>{cur=hist.pop()||{};nav(cur);if(!Object.keys(cur).length)goal={lat:30,lon:40,z:1.35}};

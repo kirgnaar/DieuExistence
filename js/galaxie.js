@@ -12,14 +12,14 @@ const milky=document.createElement('canvas');milky.width=milky.height=1600;
 {const g=milky.getContext('2d'),n=()=>Math.random()+Math.random()+Math.random()-1.5;g.translate(800,800);g.rotate(-.9);g.globalCompositeOperation='lighter';
 for(let i=0;i<70;i++){const px=(Math.random()-.5)*1600,py=n()*140,r=60+Math.random()*180,c=['#6a4cc0','#2f6fb0','#a8527a','#b8904a'][i%4],q=g.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,c+'1c');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(px-r,py-r,r*2,r*2)}
 for(let i=0;i<18000;i++){g.fillStyle=`rgba(230,225,255,${Math.random()*.65})`;const s=Math.random()<.008?2.6:1;g.fillRect((Math.random()-.5)*2200,n()*(i%3?170:750),s,s)}}
-const POS=[[-1300,-2600],[1300,-2000],[-1300,-300],[1300,400],[-1300,2000],[1300,2700],[-1200,3900]],HUE=['#f2c66d','#b59cff','#8fc7e8','#7fd6b0','#ef8d9c','#d9d3ff','#9fe0e8'];
+const POS=[[-1300,-2600],[1300,-2000],[-1300,-300],[1300,400],[-1300,2000],[1300,2700],[-1200,3900],[1300,4500]],HUE=['#f2c66d','#b59cff','#8fc7e8','#7fd6b0','#ef8d9c','#d9d3ff','#9fe0e8','#f0b27a'];
 const hubs=NAMES.map((n,p)=>({p,n,x:POS[p][0],y:POS[p][1],r:750}));
 const ring=(p,l,R,r)=>l.map((n,k)=>{const a=k*6.283/l.length-1.571;return{p,k,n,x:POS[p][0]+Math.cos(a)*R,y:POS[p][1]+Math.sin(a)*R,r}});
-const kids=[ring(0,S.map(s=>s[1]),850,190),ring(1,short,850,200),ring(2,['Voulu','Sans intention'],500,300),ring(3,F.map(f=>f[0]),700,190),ring(4,['L’horloger','Le sol','Deux univers','La multitude'],650,170),ring(5,['Mon carnet'],0,420),ring(6,['Expériences'],0,420)];
+const kids=[ring(0,S.map(s=>s[1]),850,190),ring(1,short,850,200),ring(2,['Voulu','Sans intention'],500,300),ring(3,F.map(f=>f[0]),700,190),ring(4,['L’horloger','Le sol','Deux univers','La multitude'],650,170),ring(5,['Mon carnet'],0,420),ring(6,['Expériences'],0,420),ring(7,ARGS.map(a=>a[0]),700,180)];
 const planets=['La thèse','L’objection','La réplique','La limite'].map((n,k)=>({n,k}));
 const mk=(o,fn)=>{o.el=document.createElement('button');o.el.className='lbl';o.el.textContent=o.n;o.el.onclick=fn;$('labels').append(o.el)};
 hubs.forEach(h=>mk(h,()=>go(h.p,null)));
-kids.flat().forEach(o=>mk(o,()=>go(o.p,o.p==0||o.p==1||o.p==3?o.k:null)));
+kids.flat().forEach(o=>mk(o,()=>go(o.p,o.p==0||o.p==1||o.p==3||o.p==7?o.k:null)));
 planets.forEach(o=>mk(o,()=>{part=o.k;draw()}));
 function go(p,i){at=p;item=i;part=0;free=false;if(p!=null){tab=NAMES[p];if(p==0&&i!=null)sel=i}draw();$('panel').scrollTop=0}
 function look(o){
@@ -34,7 +34,7 @@ function aim(w,h){if(free)return;
 if(performance.now()<kick)goal=fit(kids[0],w,h,600,600);
 else if(at==null)goal=fit(hubs,w,h,1500,1900);
 else if(item!=null){const o=kids[at][item];goal={x:o.x,y:o.y,z:Math.min(w,h)/(at==0?720:520)}}
-else goal=at>=5?{x:POS[at][0],y:POS[at][1],z:Math.min(w,h)/1100}:fit(kids[at],w,h,600,600)}
+else goal=at==5||at==6?{x:POS[at][0],y:POS[at][1],z:Math.min(w,h)/1100}:fit(kids[at],w,h,600,600)}
 function frame(t){const[w,h,cx,cy]=area();aim(w,h);
 const dist=Math.hypot(goal.x-cam.x,goal.y-cam.y),zt=dist>120&&!free?Math.min(goal.z,Math.min(w,h)/(dist*1.5)):goal.z,k=calm?1:.055;
 cam={x:cam.x+(goal.x-cam.x)*k,y:cam.y+(goal.y-cam.y)*k,z:cam.z*Math.pow(zt/cam.z,Math.min(1,k*1.4))};
@@ -61,7 +61,7 @@ base();const a=JSON.stringify(D.a);if(a!=prev&&!calm)kick=performance.now()+1700
 const v=$('v');$('panel').hidden=at==null;$('back').hidden=at==null;$('where').textContent=at==null?'Dieu existe-t-il ?':NAMES[at];
 const only=f=>[...v.children].forEach(e=>e.hidden=!f(e));
 if(at==0){if(item==null)only(e=>e.matches('.box'));else{const s=S[sel];v.innerHTML=`<h3>${s[0]}</h3><p class="m">${planets[part].n}</p><p>${s[2+part]}</p><div class="row">${['o','d','n'].map(k=>btn(L[k],D.a[sel]==k,`D.a[${sel}]='${k}';save();draw()`)).join('')}</div>${sel<6?btn('Galaxie suivante',false,`go(0,${sel+1})`):btn('Voir les hypothèses',false,'go(1,null)')}`}}
-if(at==1||at==3){const l=[...v.querySelectorAll('article')],y=item==null?null:at==3?l[item]:l.find(e=>e.querySelector('h3').textContent==H[item][0]);only(e=>y?e==y:!e.matches('article'));if(y&&y.querySelector('details'))y.querySelector('details').open=true}paths(v)};
+if(at==1||at==3||at==7){const l=[...v.querySelectorAll('article')],y=item==null?null:at!=1?l[item]:l.find(e=>e.querySelector('h3').textContent==H[item][0]);only(e=>y?e==y:!e.matches('article'));if(y&&y.querySelector('details'))y.querySelector('details').open=true}paths(v)};
 function zoom(f){cam.z=Math.max(.04,Math.min(3,cam.z*f));goal={...cam};free=true}
 const pts=new Map();
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY])};
