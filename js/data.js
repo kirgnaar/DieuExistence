@@ -14,7 +14,9 @@ const H=[
 ['Fondement non conscient','1100000','L’arrêt de la chaîne sans prêter d’esprit au fondement. Un univers éternel ou cyclique peut tenir ce rôle.','L’apparition de l’expérience vécue.','Pourquoi ce fondement-là ? Un multivers déplace la question sans la fermer.'],
 ['Régression sans premier terme','1000000','Chaque fait, par un autre.','Pourquoi cette série plutôt qu’aucune.','Une série infinie est-elle une explication ou un report sans fin ?'],
 ['Fait brut','0000000','N’ajoute aucune entité.','Pourquoi il y a quelque chose : elle refuse la question.','Une fois le fait brut admis, où s’arrête-t-on ?'],
-['Explication inaccessible','-------','Nos désaccords persistants.','Tout le reste.','Ne peut ni être réfutée ni guider. Elle inclut l’hypothèse que personne n’a encore formulée.']];
+['Explication inaccessible','-------','Nos désaccords persistants.','Tout le reste.','Ne peut ni être réfutée ni guider. Elle inclut l’hypothèse que personne n’a encore formulée.'],
+['Multivers ou univers cyclique','1-00000','Pourquoi un univers favorable à la vie peut exister parmi d’autres.','Pourquoi il existe un ensemble d’univers.','Les autres univers ne sont pas observés à ce jour.'],
+['Origine naturelle encore inconnue','11-0000','Laisse la recherche ouverte sans ajouter d’esprit.','Ce qu’est cette origine.','Parier sur une explication future n’est pas l’avoir.']];
 const O=[
 ['L’univers permet la vie','Observé',['=','+','=','='],'Nous ne pouvions observer que cela. Et nous ignorons si les constantes auraient pu être autres.'],
 ['La souffrance animale est très répandue','Observé',['=','=','−','−'],'On peut répondre qu’elle est le prix d’un bien. Précisez lequel avant de regarder, sinon l’idée devient intestable.'],

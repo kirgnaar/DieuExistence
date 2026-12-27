@@ -7,7 +7,7 @@ const c=document.createElement('canvas');c.width=c.height=640;const g=c.getConte
 const q=g.createRadialGradient(0,0,0,0,0,300);q.addColorStop(0,'#fff');q.addColorStop(.06,col);q.addColorStop(.3,col+'30');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(-320,-320,640,640);
 for(let i=0;i<5000;i++){const r=Math.pow(Math.random(),.65)*300,a=r*.022+(i%arms)*6.283/arms+(Math.random()-.5)*(.4+40/(r+30));g.globalAlpha=Math.random()*(1-r/320);g.fillStyle=i%6?col:'#ffffff';const s=Math.random()<.02?3:1.4;g.fillRect(Math.cos(a)*r,Math.sin(a)*r,s,s)}
 return cache[key]=c}
-const short=['Dieu personnel','Intelligence','Conscience','Fondement','Régression','Fait brut','Inaccessible'];
+const short=['Dieu personnel','Intelligence','Conscience','Fondement','Régression','Fait brut','Inaccessible','Multivers','Origine inconnue'];
 const milky=document.createElement('canvas');milky.width=milky.height=1600;
 {const g=milky.getContext('2d'),n=()=>Math.random()+Math.random()+Math.random()-1.5;g.translate(800,800);g.rotate(-.9);g.globalCompositeOperation='lighter';
 for(let i=0;i<70;i++){const px=(Math.random()-.5)*1600,py=n()*140,r=60+Math.random()*180,c=['#6a4cc0','#2f6fb0','#a8527a','#b8904a'][i%4],q=g.createRadialGradient(px,py,0,px,py,r);q.addColorStop(0,c+'1c');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(px-r,py-r,r*2,r*2)}
