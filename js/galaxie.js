@@ -51,7 +51,7 @@ o.el.hidden=!show;if(show)o.el.style.transform=`translate(${px}px,${py+Math.min(
 hubs.forEach((o,i)=>gal(o,HUE[i],at==null?.95:.14,1,i,at==null));
 kids.flat().forEach((o,i)=>{const[c,a,s]=look(o);gal(o,c,at==null?a*.6:a,s,i,at==o.p&&(item==null||item==o.k))});
 const o=at==0&&item!=null?kids[0][item]:null;
-planets.forEach(p=>{p.el.hidden=!o;if(!o)return;const a=p.k*1.571+.6+(calm?0:t/16000),[px,py]=P({x:o.x+Math.cos(a)*290,y:o.y+Math.sin(a)*230}),r=part==p.k?17:11;
+planets.forEach(p=>{p.el.hidden=!o;if(!o)return;const a=p.k*1.571+.6,[px,py]=P({x:o.x+Math.cos(a)*290,y:o.y+Math.sin(a)*230}),r=part==p.k?17:11;
 x.globalCompositeOperation='source-over';x.globalAlpha=1;const q=x.createRadialGradient(px-r/3,py-r/3,1,px,py,r);q.addColorStop(0,'#fff');q.addColorStop(.4,HUE[(p.k+1)%5]);q.addColorStop(1,'#101338');x.fillStyle=q;x.beginPath();x.arc(px,py,r,0,7);x.fill();
 p.el.style.transform=`translate(${px}px,${py+r+2}px) translateX(-50%)`;p.el.setAttribute('aria-pressed',part==p.k)});
 requestAnimationFrame(frame)}
