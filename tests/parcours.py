@@ -9,7 +9,7 @@ with sync_playwright() as p:
         g.goto((Path(__file__).resolve().parent.parent/'index.html').as_uri())
         c=lambda n:g.get_by_role('button',name=n,exact=True).click()
         g.wait_for_timeout(500);g.screenshot(path=tempfile.gettempdir()+f'/u{w}.png')
-        c('Chaîne');c('Une explication');c('L’objection')
+        c('Chaîne');c('Une explication');g.locator('#v summary',has_text='Textes').click();print('cit',g.locator('#v blockquote').count());c('L’objection')
         for i in range(7):
             c('J’accorde' if i<3 else 'Je doute')
             if i<6:c('Galaxie suivante')
@@ -23,7 +23,7 @@ with sync_playwright() as p:
         c('Le test');c('être reconnu');c('Retour')
         c('Faits');c('Le réglage fin');g.locator('#v button:visible').click();print('saut',g.evaluate('[at,item]'));c('Retour');c('Retour')
         c('Récit');g.get_by_role('button',name='Oui',exact=True).click();c('C’est concevable');c('Oui, elle change');print('vide',g.evaluate('D.p'));c('Retour')
-        c('Arguments');c('Le mal');print('arg',g.locator('#v article:visible h3').inner_text());c('Retour');c('Retour')
+        c('Arguments');c('Le mal');g.locator('#v article:visible summary',has_text='Textes').click();print('cit',g.locator('#v article:visible blockquote').count());print('arg',g.locator('#v article:visible h3').inner_text());c('Retour');c('Retour')
         c('Carnet');g.fill('#n','essai');g.reload();print('saved',g.evaluate('D.n'))
         print(w,'errors',err)
     b.close()
