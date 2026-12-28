@@ -6,3 +6,4 @@ button,a{font:inherit;color:#eae6f5;background:#0e1540d0;border:1px solid #3b417
 #panel{position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;padding:2px 16px 14px;background:#0a1030db;backdrop-filter:blur(9px);border:1px solid #3b4178;border-radius:22px 22px 0 0}
 @media(min-width:900px){#panel{left:auto;top:12px;right:12px;bottom:12px;width:380px;max-height:none;border-radius:22px}}
 .lien{border-left:3px solid;padding-left:10px;margin:10px 0}.lien p{margin:2px 0}
+#etat{font-size:.85rem;text-shadow:0 0 8px #000}
