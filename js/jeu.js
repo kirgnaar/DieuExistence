@@ -21,7 +21,7 @@ if(a=='disciple'){const t=Object.keys(TRAIT)[al()*3|0];S.dis.push({n:NOMS[al()*N
 if(a=='punir'){S.coh+=18;S.z.forEach(z=>{z.res+=.15;z.f*=.96});m='Les dissidents sont punis. L’ordre revient, la peur aussi.'}
 S.coh=Math.min(100,S.coh);S.log=m}
 // une année
-function annee(){if(S.fin||S.succ||S.depart==null)return;S.an++;S.age++;S.inf=Math.min(30,S.inf+.75+total()*2.4);const av=S.z.map(z=>z.f);let m='';
+function annee(){if(S.fin||S.succ||S.depart==null)return;S.an++;S.age++;S.inf=Math.min(30,S.inf+.83+total()*2.8);const av=S.z.map(z=>z.f);let m='';
 S.z.forEach((z,i)=>{const avant=z.res;if(z.f>0)z.f+=(.002+.007*aff(i))*z.f*(1-z.f)*(1-z.res)*(S.trait=='réformateur'?1+Z[i][3]*.4:1);
 if(Z[i][6].some(n=>av[n]>.2))z.f+=.0012*(1-z.res);
 z.res+=(z.f>.4?.01*Z[i][5]:0)-.006+(S.v.includes('Crainte')&&z.f>.1?.005:0);
