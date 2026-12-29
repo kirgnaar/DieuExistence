@@ -7,3 +7,5 @@ button,a{font:inherit;color:#eae6f5;background:#0e1540d0;border:1px solid #3b417
 @media(min-width:900px){#panel{left:auto;top:12px;right:12px;bottom:12px;width:380px;max-height:none;border-radius:22px}}
 .lien{border-left:3px solid;padding-left:10px;margin:10px 0}.lien p{margin:2px 0}
 #etat{font-size:.85rem;text-shadow:0 0 8px #000}
+#labels button.bulle{width:36px;height:36px;border-radius:50%;background:#f2c66d;color:#1b1400;border:2px solid #fff;font-size:18px;padding:0}#labels button.bulle.rouge{background:#d9465f;color:#fff}
+button.on{background:#eae6f5;color:#050819}button:disabled{opacity:.4}.bar{position:relative;height:18px;background:#0e1540;border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}.bar span{position:absolute;inset:0;text-align:center;font-size:12px;line-height:18px}

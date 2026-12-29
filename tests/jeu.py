@@ -1,19 +1,17 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-u=(Path(__file__).resolve().parent.parent/'index.html').as_uri()
-BOT='''(mode)=>{const C={};for(let n=0;n<300;n++){S=neuf();S.v=['Compassion','Savoir'];commencer(0);let k=0;while(!S.fin&&k++<400){if(S.succ){heriter(0);continue}
-let a=['precher','aider','prince','texte','disciple','punir'][Math.random()*6|0],i=Math.random()*8|0;
-if(mode=='futé'){const l=Z.map((z,i)=>i).filter(lie);i=l.sort((x,y)=>S.z[x].f-S.z[y].f)[0];a=S.dis.length<1?'disciple':S.txt<3&&S.coh<75?'texte':S.z[i].res>.3?'aider':'precher'}
-if(mode=='brutal')a=Math.random()<.5?'prince':'punir';agir(a,i);annee()}C[S.fin?S.fin[0]:'bloqué']=(C[S.fin?S.fin[0]:'bloqué']||0)+1}S=neuf();return C}'''
+u=(Path(__file__).resolve().parent.parent/'jeu.html').as_uri()
+BOT='''([mode,obj,dur])=>{const C={};for(let n=0;n<200;n++){S=neuf();S.v=['Compassion','Savoir'];S.obj=obj;S.dur=dur;commencer(0);while(!S.fin){if(S.succ){heriter(0);continue}
+if(mode=='fute'){S.b.forEach(b=>{if(b.r)S.z[b.i].res=Math.max(0,S.z[b.i].res-.2);else S.inf+=4});S.b=[];const l=Z.map((z,i)=>i).filter(lie),i=l.sort((x,y)=>S.z[x].f-S.z[y].f)[0],sk=Object.keys(SK).find(k=>!a_(k)&&(!SK[k][3]||a_(SK[k][3])));
+if(S.dis.length<1)agir('disciple',i);else if(sk){acheter(sk);if(S.inf>45)agir('precher',i)}else agir(S.z[i].res>.3||S.opp>60?'aider':'precher',i)}else agir(['prince','punir'][Math.random()*2|0],Math.random()*8|0);annee()}C[S.fin[0]]=(C[S.fin[0]]||0)+1}S=neuf();return C}'''
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w,h in ((360,740),(1280,800)):
         g=b.new_page(viewport={'width':w,'height':h});g.set_default_timeout(5000);err=[];g.on('pageerror',lambda e:err.append(str(e)));g.route('http*://**',lambda r:r.abort())
-        g.goto(u);g.get_by_role('link',name='Jeu').click()
-        c=lambda n:g.get_by_role('button',name=n).first.click()
-        c('Compassion');c('Savoir');c('Méditerranée');g.wait_for_timeout(2200);c('Pause');a=g.evaluate('S.an');g.wait_for_timeout(1500);print('pause tient',a>0 and g.evaluate('S.an')==a)
-        c('Prêcher');c('×4');g.wait_for_timeout(2000);print('accéléré',g.evaluate('S.an')-a>=5);c('Pause')
-        x=g.evaluate('S.an');g.reload();print('sauvé',g.evaluate('S.an')==x);g.screenshot(path=f'/tmp/j{w}.png')
-        print(w,'errors',err)
-    for m in ('hasard','futé','brutal'):print(m,g.evaluate(BOT,m))
+        g.goto(u);c=lambda n:g.get_by_role('button',name=n).first.click()
+        c('Compassion');c('Savoir');c('1000 ans');c('Méditerranée');c('×8');g.wait_for_timeout(3000);c('❚❚');print('an',g.evaluate('S.an>10'))
+        g.evaluate('S.inf=40;S.succ=false;maj()');c('Compétences');c('Récits populaires');print('skill',g.evaluate('S.sk'));c('Journal');c('Monde');c('Prêcher')
+        a=g.evaluate('S.an');g.reload();print('sauve',g.evaluate('S.an')==a);print(w,'errors',err);g.screenshot(path=f'/tmp/j{w}.png')
+    for m in ('fute','brutal'):
+        for o,d in (('conv',200),('conv',500),('conv',1000),('pres',500),('sage',500)):print(m,o,d,g.evaluate(BOT,[m,o,d]))
     b.close()
