@@ -9,3 +9,7 @@ button,a{font:inherit;color:#eae6f5;background:#0e1540d0;border:1px solid #3b417
 #etat{font-size:.85rem;text-shadow:0 0 8px #000}
 #labels button.bulle{width:36px;height:36px;border-radius:50%;background:#f2c66d;color:#1b1400;border:2px solid #fff;font-size:18px;padding:0}#labels button.bulle.rouge{background:#d9465f;color:#fff}
 button.on{background:#eae6f5;color:#050819}button:disabled{opacity:.4}.bar{position:relative;height:18px;background:#0e1540;border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}.bar span{position:absolute;inset:0;text-align:center;font-size:12px;line-height:18px}
+#panel.grand{max-height:68vh}@media(min-width:900px){#panel.grand{max-height:none}}
+.arbre{position:relative;height:280px}.arbre svg{position:absolute;inset:0;width:100%;height:100%}.arbre line{stroke:#3b4178;stroke-width:3;vector-effect:non-scaling-stroke}.arbre line.pris{stroke:#f2c66d}
+.arbre button.noeud{position:absolute;transform:translate(-50%,-50%);width:112px;border-radius:18px;font-size:13px;line-height:1.2;padding:6px;background:#0e1540}.noeud i{display:block;font-style:normal;font-size:26px}.arbre button.noeud.pris{background:#8a6a1f;border-color:#f2c66d}.noeud.libre{border-color:#8fc7e8;box-shadow:0 0 12px #8fc7e880}.noeud.ferme{opacity:.45}.noeud.vise{outline:2px solid #fff}
+.chaine{display:flex;gap:10px}.talent{flex:1;border:1px solid #3b4178;border-radius:14px;padding:8px;font-size:14px}.talent.pris{border-color:#f2c66d;background:#8a6a1f55}.don{border-color:#f2c66d}
