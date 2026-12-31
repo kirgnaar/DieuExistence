@@ -23,6 +23,12 @@ with sync_playwright() as p:
             for t in chemin:n(t)
             print('branche',g.locator('#panel h3').inner_text());home()
         c('Sanctuaires');g.locator('#labels').get_by_role('button',name='Delphes',exact=True).click();print('site',g.locator('#panel h3').inner_text());home()
+        n=g.evaluate('REL.length');c('Religions')
+        for i in range(n):
+            g.locator('#panel [data-r]').nth(i).click()
+            for t in (1,2):g.locator(f'#panel [data-o="{t}"]').click()
+            c('Religions')
+        print('fiches',n);g.locator('#panel [data-r]').nth(2).click();g.locator('#panel [data-o="1"]').click();print(g.locator('#panel h3').first.inner_text(),g.locator('#panel .lien').count());g.screenshot(path=tempfile.gettempdir()+f'/rel{w}.png');home()
         g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
         print(w,'errors',err)
     b.close()
