@@ -10,7 +10,7 @@ $('fermer').onclick=()=>lec.hidden=true;lec.querySelectorAll('[data-n]').forEach
 function lire(n){const i=REL.findIndex(r=>r[0]==n),[,,per,orig,hist,ecr]=REL[i],c=CHAP[n],t=PASSAGES[n];
 ouvrir(`<header><button id="liste">← Religions</button><button data-a="s1">Histoire</button><button data-a="s2">Textes sacrés</button></header><h1>${n}</h1><p class="m">Apparition : ${per}</p><p class="chapo">${orig}</p>
 <h2 id="s1">Histoire</h2>${c?c.map(([a,b])=>`<h3>${a}</h3><p>${b}</p>`).join(''):''}<h3>Les grandes dates</h3><dl>${hist.split('~').map(h=>{const[d,...r]=h.split(' : ');return`<dt>${d}</dt><dd>${r.join(' : ')}</dd>`}).join('')}</dl>
-<h2 id="s2">Textes sacrés</h2><ul>${ecr.split('~').map(e=>`<li>${e}</li>`).join('')}</ul>${t?t.map(([a,src,l],k)=>`<details ${k?'':'open'}><summary>${a}</summary>${l.map(v=>`<p class="v">${v}</p>`).join('')}<p class="m">${src}</p></details>`).join(''):'<p class="m">Pas encore de passage pour cette tradition.</p>'}
+<h2 id="s2">Textes sacrés</h2><ul>${ecr.split('~').map(e=>`<li>${e}</li>`).join('')}</ul>${t?t.map(([a,src,l,sec],k)=>`${sec&&sec!=t[k-1]?.[3]?`<h3>${sec}</h3>`:''}<details ${k?'':'open'}><summary>${a}</summary>${l.map(v=>`<p class="v">${v}</p>`).join('')}<p class="m">${src}</p></details>`).join(''):'<p class="m">Pas encore de passage pour cette tradition.</p>'}
 <p><button id="globe">Voir sur la planète</button>${B[n]?' <button id="branche">Voir les branches</button>':''}</p>`);
 $('liste').onclick=liste;lec.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>$(b.dataset.a).scrollIntoView({behavior:'smooth'}));
 $('globe').onclick=()=>{lec.hidden=true;show({rel:i})};if(B[n])$('branche').onclick=()=>{lec.hidden=true;show({br:n})}}
