@@ -16,3 +16,10 @@ button.on{background:#eae6f5;color:#050819}button:disabled{opacity:.4}.bar{posit
 .res{display:flex;gap:6px;margin:4px 0}.res span{flex:1;background:#0e1540d0;border:1px solid #3b4178;border-radius:10px;padding:2px 6px;text-align:center;font-size:12px}.res b{display:block;font-size:17px}
 button.choix{display:block;width:100%;text-align:left;margin:8px 0;border-radius:14px;padding:8px 12px}.choix span{font-size:13px;margin-right:6px}.plus{color:#7fd6b0}.moins{color:#ef8d9c}
 blockquote{margin:10px 0;border-left:3px solid #f2c66d;padding-left:12px;font-style:italic}
+#religions,#cmp,#lieux,#branches,#sites,#hud label,#frise{display:none!important}body.frise #hud label{display:block!important}body.frise #frise{display:block!important}
+#menu{position:fixed;left:10px;top:64px;z-index:8;display:flex;flex-direction:column;gap:6px;padding:12px;background:#0a1030f2;border:1px solid #3b4178;border-radius:18px}#menu button{text-align:left;padding:10px 16px}
+#lecture{position:fixed;inset:0;z-index:9;overflow:auto;background:#0b0f26;padding:0 max(18px,calc(50% - 320px)) 40px;font-size:18px;line-height:1.75}
+#lecture header{position:sticky;top:0;display:flex;gap:8px;padding:10px 0;background:#0b0f26;border-bottom:1px solid #252b59}#lecture h1{font-size:1.9rem;margin:18px 0 0}#lecture h2{margin-top:34px;color:#f2c66d;scroll-margin-top:70px}#lecture h3{margin:20px 0 4px}.chapo{font-size:1.1rem}
+dt{color:#f2c66d;font-weight:bold;margin-top:10px}dd{margin:0}details{border-top:1px solid #252b59;padding:10px 0}summary{cursor:pointer;font-weight:bold}.v{margin:8px 0}
+#lecture .carte{display:block;width:100%;text-align:left;border-radius:14px;padding:10px 16px;margin:8px 0}.carte span{display:block;font-size:14px;color:#a5a3c4;line-height:1.4}
+#lecture header button{white-space:nowrap;font-size:15px;padding:4px 10px}#lecture h2{scroll-margin-top:80px}

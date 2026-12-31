@@ -7,7 +7,11 @@ with sync_playwright() as p:
     for w,h in ((360,740),(1280,800)):
         g=b.new_page(viewport={'width':w,'height':h},reduced_motion='reduce');g.set_default_timeout(5000);err=[];g.on('pageerror',lambda e:err.append(str(e)));g.route('http*://**',lambda r:r.abort())
         g.goto(u);g.get_by_role('link',name='Atlas').click()
-        c=lambda n:g.get_by_role('button',name=n,exact=True).click()
+        def c(n):
+            m={'Comparer':'⚖️ Comparer','Lieux':'📍 Lieux','Branches':'🌿 Branches','Sanctuaires':'🕌 Lieux sacrés'}
+            if n in m:
+                g.get_by_role('button',name='☰ Explorer').click();n=m[n]
+            g.get_by_role('button',name=n,exact=True).click()
         shot=lambda n:(g.wait_for_timeout(300),g.screenshot(path=tempfile.gettempdir()+f'/{n}{w}.png'))
         def home():
             while g.locator('#retour').is_visible():c('Retour')
@@ -23,12 +27,11 @@ with sync_playwright() as p:
             for t in chemin:n(t)
             print('branche',g.locator('#panel h3').inner_text());home()
         c('Sanctuaires');g.locator('#labels').get_by_role('button',name='Delphes',exact=True).click();print('site',g.locator('#panel h3').inner_text());home()
-        n=g.evaluate('REL.length');c('Religions')
+        c('☰ Explorer');c('📖 Lire les religions');n=g.locator('#lecture .carte').count()
         for i in range(n):
-            g.locator('#panel [data-r]').nth(i).click()
-            for t in (1,2):g.locator(f'#panel [data-o="{t}"]').click()
-            c('Religions')
-        print('fiches',n);g.locator('#panel [data-r]').nth(2).click();g.locator('#panel [data-o="1"]').click();print(g.locator('#panel h3').first.inner_text(),g.locator('#panel .lien').count());g.screenshot(path=tempfile.gettempdir()+f'/rel{w}.png');home()
+            g.locator('#lecture .carte').nth(i).click();c('← Religions')
+        print('fiches',n);g.locator('#lecture .carte[data-n="Christianisme"]').click();c('Textes sacrés');print('passages',g.locator('#lecture details').count(),g.locator('#lecture .v').count());g.wait_for_timeout(700);g.screenshot(path=tempfile.gettempdir()+f'/rel{w}.png');g.locator('#globe').click();home()
+        c('☰ Explorer');c('🕰️ Frise chronologique')
         g.locator('#frise').fill('-2000');print('lieux',g.locator('#labels button').count())
         print(w,'errors',err)
     b.close()
